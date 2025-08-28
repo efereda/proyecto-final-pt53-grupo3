@@ -8,11 +8,12 @@ db = SQLAlchemy()
 class User(db.Model):
     id: Mapped[int] = mapped_column(primary_key=True)
     email: Mapped[str] = mapped_column(String(120), unique=True, nullable=False)
+    username: Mapped[str] = mapped_column(String(50), unique=True, nullable=False)
     password_hash: Mapped[str] = mapped_column(String(255), nullable=False)
     is_active: Mapped[bool] = mapped_column(Boolean(), nullable=False)
     first_name: Mapped[str] = mapped_column(String(100), nullable=False)
     last_name: Mapped[str] = mapped_column(String(100), nullable=False)
-    bio: Mapped[str] = mapped_column(String(250), nullable=False)
+    bio: Mapped[str] = mapped_column(String(250), nullable=True)
     profile_image_url: Mapped[str] = mapped_column(String(255), nullable=True)
     role: Mapped[str] = mapped_column(String(20), nullable=False, default='user')
     password_reset_token: Mapped[str] = mapped_column(String(255), nullable=True)
@@ -32,6 +33,9 @@ class User(db.Model):
         return {
             "id": self.id,
             "email": self.email,
+            "first_name":self.first_name,
+            "last_name":self.last_name,
+            "username":self.username
             # do not serialize the password, its a security breach
         }
     
